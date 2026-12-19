@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Assessment auto-save release v1.19. -->
+<!-- Team Calibration v1.26. -->
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -214,13 +214,14 @@ body.cloud-locked .app{display:none!important}
 .activity-table th,.activity-table td{padding:12px 10px;border-bottom:1px solid #eaeae8;vertical-align:top}
 .activity-table td:first-child{font-weight:600}
 .activity-table tr:last-child td{border-bottom:0}
+.workspace-version{font:400 11px/1.5 "DM Sans",Arial,sans-serif;color:#898984;letter-spacing:0;text-transform:none;user-select:text}
 </style>
 </head>
-<body class="cloud-locked"><div id="cloudAuth" class="cloud-auth"><div class="cloud-login"><h1>YIHUI</h1><div class="tiny">TEAM CALIBRATION · MANAGER ACCESS</div><p>Sign in with an approved management account to access team assessments.</p><form id="cloudLoginForm"><label>Email<input id="cloudEmail" type="email" autocomplete="username" required></label><label>Password<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button id="cloudLoginButton" type="submit">Sign in</button></form><div class="cloud-message" id="cloudMessage" role="status">Connecting to Firebase…</div><button id="cloudSignOut" type="button" style="background:#eee;color:#222;margin-top:12px;display:none">Sign out / switch account</button></div></div><div class="app"><aside id="sidebar"><div class="sidebar-head-mobile"><a class="brand brand-home" href="https://yhcoffee.github.io/" aria-label="YIHUI home">YIHUI</a><button id="closeMenu" class="mobile-menu-close" type="button" aria-label="Close menu">×</button></div><div class="aside-label"><span class="tiny">TEAM CALIBRATION</span></div><button class="side-link" id="dashboardLink"><span style="font-size:17px">▦</span><span class="side-name">Overview</span></button><div class="aside-label"><span class="tiny">TEAM MEMBERS</span><button class="iconbtn" id="addPersonSide" title="Add team member">＋</button></div><div class="side-list" id="peopleList"></div><div class="side-footer"><button class="side-link" id="settingsLink"><span>⚙</span><span>Data & backup</span></button><div class="light" style="padding:0 11px">Saved in this browser · export backups regularly</div></div></aside><div id="sidebarScrim" class="sidebar-scrim" aria-hidden="true"></div><main class="main"><div class="topbar"><div class="actions"><button class="btn small sidebar-toggle" id="menuButton">☰ Menu</button><span class="breadcrumbs" id="breadcrumbs">Overview</span></div><div class="actions"><span class="pill" id="saveState" style="display:none" aria-hidden="true">Local storage</span><button type="button" class="language-toggle" id="languageToggle" style="display:none" aria-label="Switch assessment language between English and Chinese" aria-pressed="false" title="English / 中文"><span>EN</span><span>中文</span></button><span class="cloud-user" id="cloudUser"></span></div></div><div id="content"></div><div class="footer-note">YIHUI · TEAM CALIBRATION · Management use only · <span class="app-version" id="appVersion" title="Team Calibration app version">v1.25</span></div></main></div><div id="modalRoot"></div><div id="toastRoot"></div>
+<body class="cloud-locked"><div id="cloudAuth" class="cloud-auth"><div class="cloud-login"><h1>YIHUI</h1><div class="tiny">TEAM CALIBRATION · MANAGER ACCESS</div><p>Sign in with an approved management account to access team assessments.</p><form id="cloudLoginForm"><label>Email<input id="cloudEmail" type="email" autocomplete="username" required></label><label>Password<input id="cloudPassword" type="password" autocomplete="current-password" required></label><button id="cloudLoginButton" type="submit">Sign in</button></form><div class="cloud-message" id="cloudMessage" role="status">Connecting to Firebase…</div><button id="cloudRetry" type="button" hidden style="margin-top:12px" onclick="location.reload()">Retry connection</button><button id="cloudSignOut" type="button" style="background:#eee;color:#222;margin-top:12px;display:none">Sign out / switch account</button></div></div><div class="app"><aside id="sidebar"><div class="sidebar-head-mobile"><a class="brand brand-home" href="https://yhcoffee.github.io/" aria-label="YIHUI home">YIHUI</a><button id="closeMenu" class="mobile-menu-close" type="button" aria-label="Close menu">×</button></div><div class="aside-label"><span class="tiny">TEAM CALIBRATION</span></div><button class="side-link" id="dashboardLink"><span style="font-size:17px">▦</span><span class="side-name">Overview</span></button><div class="aside-label"><span class="tiny">TEAM MEMBERS</span><button class="iconbtn" id="addPersonSide" title="Add team member">＋</button></div><div class="side-list" id="peopleList"></div><div class="side-footer"><button class="side-link" id="settingsLink"><span>⚙</span><span>Data & backup</span></button><div class="light" style="padding:0 11px">Saved in this browser · export backups regularly</div><div class="workspace-version" id="appVersion" style="padding:0 10px">YIHUI · Team Calibration · v1.26</div></div></aside><div id="sidebarScrim" class="sidebar-scrim" aria-hidden="true"></div><main class="main"><div class="topbar"><div class="actions"><button class="btn small sidebar-toggle" id="menuButton">☰ Menu</button><span class="breadcrumbs" id="breadcrumbs">Overview</span></div><div class="actions"><span class="pill" id="saveState" style="display:none" aria-hidden="true">Local storage</span><button type="button" class="language-toggle" id="languageToggle" style="display:none" aria-label="Switch assessment language between English and Chinese" aria-pressed="false" title="English / 中文"><span>EN</span><span>中文</span></button><span class="cloud-user" id="cloudUser"></span></div></div><div id="content"></div><div class="footer-note">YIHUI · TEAM CALIBRATION · Management use only</div></main></div><div id="modalRoot"></div><div id="toastRoot"></div>
 <div id="staffPrintRoot" aria-hidden="true"></div>
 <script>
 'use strict';
-const APP_VERSION='1.25';
+const APP_VERSION='1.26';
 const KEY='yihui_calibration_v1';
 const ASSESSMENT_RECOVERY_KEY='yihui_calibration_assessment_recovery_v1';
 const DOMAINS=[
@@ -688,11 +689,13 @@ window.__calibrationCloudRemote=function(remote){
   data=remote;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){};
   render();document.getElementById('saveState').textContent='Synced with Firebase';
 };
+document.getElementById('appVersion').textContent='YIHUI · Team Calibration · v'+APP_VERSION;
+setTimeout(()=>{const msg=document.getElementById('cloudMessage');if(document.body.classList.contains('cloud-locked')&&/Connecting|Checking manager access|Loading team records/.test(msg.textContent)){msg.textContent='Still connecting. Check your connection or retry.';document.getElementById('cloudRetry').hidden=false}},15000);
 </script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, runTransaction, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { getFirestore, doc, getDocFromServer, setDoc, runTransaction, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const firebaseConfig = {
   apiKey: "AIzaSyA_-LUjqlIazmypF1TMZqqrBB5TjLmdRbI",
   authDomain: "q-team-cali.firebaseapp.com",
@@ -705,7 +708,7 @@ const $=id=>document.getElementById(id);
 const msg=$('cloudMessage');
 const form=$('cloudLoginForm');
 const submit=$('cloudLoginButton');
-let auth, db, unsub=null, ready=false, saving=Promise.resolve(), pending=0, version=0, lastRemote='';
+let auth, db, unsub=null, ready=false, saving=Promise.resolve(), pending=0, version=0, lastRemote='',authGeneration=0;
 const datasetRef=()=>doc(db,'calibration','team');
 function deviceLabel(){
  const ua=navigator.userAgent||'';
@@ -740,7 +743,7 @@ async function recordAccess(user){
 }
 function validate(v){return v&&Array.isArray(v.people)&&Array.isArray(v.assessments)}
 function setStatus(v){$('saveState').textContent=v}
-function appLock(){document.body.classList.add('cloud-locked');$('cloudAuth').style.display='grid';ready=false;$('cloudUser').innerHTML=''}
+function appLock(){$('cloudRetry').hidden=true;document.body.classList.add('cloud-locked');$('cloudAuth').style.display='grid';ready=false;$('cloudUser').innerHTML=''}
 $('cloudSignOut').onclick=()=>{if(auth.currentUser)sessionStorage.removeItem('yihui_team_calibration_access_'+auth.currentUser.uid);signOut(auth)}; 
 function appOpen(user,initial){document.body.classList.remove('cloud-locked');$('cloudAuth').style.display='none';$('cloudUser').innerHTML='';const email=document.createElement('span');email.textContent=user.email||'Manager';const btn=document.createElement('button');btn.type='button';btn.textContent='Sign out';btn.onclick=()=>{if(pending&&!confirm('A save may still be syncing. Sign out anyway?'))return;sessionStorage.removeItem('yihui_team_calibration_access_'+user.uid);signOut(auth)};$('cloudUser').append(email,btn);window.__calibrationCloudBoot(initial);ready=true;recordAccess(user)}
 function errorText(e){const code=e?.code||'';if(code.includes('invalid-credential')||code.includes('wrong-password'))return 'Incorrect email or password.';if(code==='auth/unauthorized-domain')return 'Add your GitHub Pages hostname to Firebase Authentication → Authorized domains.';return e?.message||String(e)}
@@ -769,24 +772,28 @@ try{
   });
  };
  onAuthStateChanged(auth,async user=>{
+   const generation=++authGeneration;
    if(unsub){unsub();unsub=null}appLock();
    if(!user){$('cloudSignOut').style.display='none';msg.textContent='Sign in to continue.';return}
    $('cloudSignOut').style.display='inline-block';
    msg.textContent='Checking manager access…';
    try{
-     const membership=await getDoc(doc(db,'authorizedManagers',user.uid));
+     const membership=await getDocFromServer(doc(db,'authorizedManagers',user.uid));
+     if(generation!==authGeneration)return;
      if(!membership.exists()||membership.data()?.active!==true){
        msg.textContent='This account is not authorized. Ask the Firebase project owner to create Firestore document authorizedManagers / '+user.uid+' with field active = true.\nUID: '+user.uid;
        return;
      }
      msg.textContent='Loading team records…';
-     const remote=await getDoc(datasetRef());
+     const remote=await getDocFromServer(datasetRef());
+     if(generation!==authGeneration)return;
      const payload=remote.exists()?remote.data().payload:null;
-     const initial=validate(payload)?payload:{version:1,people:[],assessments:[],updatedAt:null};
+     if(remote.exists()&&!validate(payload))throw Error('The shared team records have an unexpected format. No data was changed.');
+     const initial=remote.exists()?payload:{version:1,people:[],assessments:[],updatedAt:null};
      lastRemote=JSON.stringify(initial);
      appOpen(user,initial);
-     unsub=onSnapshot(datasetRef(),snap=>{
-       if(!ready||!snap.exists()||snap.metadata.hasPendingWrites)return;
+     unsub=onSnapshot(datasetRef(),{includeMetadataChanges:true},snap=>{
+       if(generation!==authGeneration||!ready||!snap.exists()||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
        const next=snap.data().payload;if(!validate(next))return;
        const serialized=JSON.stringify(next);
        if(serialized===lastRemote)return;
@@ -794,8 +801,8 @@ try{
        lastRemote=serialized;
        window.__calibrationCloudRemote(next);
      },err=>{setStatus('Live sync interrupted');console.error(err)});
-   }catch(e){msg.textContent='Could not load records. Check Firebase permissions and network.\n'+errorText(e)}
+   }catch(e){if(generation!==authGeneration)return;msg.textContent='Could not load records. Check Firebase permissions and network.\n'+errorText(e);$('cloudRetry').hidden=false}
  });
-}catch(e){msg.textContent='Firebase failed to initialize.\n'+errorText(e);console.error(e)}
+}catch(e){msg.textContent='Firebase failed to initialize.\n'+errorText(e);$('cloudRetry').hidden=false;console.error(e)}
 </script>
 </body></html>
